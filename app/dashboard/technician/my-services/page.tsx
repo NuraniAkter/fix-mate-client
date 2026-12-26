@@ -38,10 +38,12 @@ import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { api } from "@/lib/api";
+import { useSession } from "@/lib/auth-client";
 import { formatUSD } from "@/lib/constants";
 import type { Service } from "@/lib/types";
 
 export default function TechnicianMyServicesPage() {
+  const { data: session } = useSession();
   const [services, setServices] = React.useState<Service[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [loadError, setLoadError] = React.useState<string | null>(null);
@@ -288,6 +290,10 @@ export default function TechnicianMyServicesPage() {
                 onChange={handleEditChange}
                 errors={editErrors}
                 idPrefix="edit-service"
+                technician={{
+                  name: session?.user?.name ?? "",
+                  email: session?.user?.email ?? "",
+                }}
               />
               <DialogFooter>
                 <Button

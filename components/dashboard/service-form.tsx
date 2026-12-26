@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ImagePlus, Link2 } from "lucide-react";
+import { ImagePlus } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -72,7 +72,7 @@ export function validateServiceForm(values: ServiceFormValues): ServiceFormError
   }
   if (values.serviceArea.trim().length < 2) errors.serviceArea = "Service area is required";
   if (!/^https?:\/\/[^\s]+$/i.test(values.image.trim())) {
-    errors.image = "Upload an image or paste a valid http(s) image URL";
+    errors.image = "Upload a service image";
   }
   return errors;
 }
@@ -99,11 +99,13 @@ export function ServiceFormFields({
   onChange,
   errors,
   idPrefix,
+  technician,
 }: {
   values: ServiceFormValues;
   onChange: (patch: Partial<ServiceFormValues>) => void;
   errors: ServiceFormErrors;
   idPrefix: string;
+  technician?: { name: string; email: string };
 }) {
   const [uploading, setUploading] = React.useState(false);
   const fileRef = React.useRef<HTMLInputElement>(null);
@@ -132,6 +134,31 @@ export function ServiceFormFields({
 
   return (
     <div className="space-y-4">
+      {technician && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <Label htmlFor={`${idPrefix}-technician-name`}>Technician name</Label>
+            <Input
+              id={`${idPrefix}-technician-name`}
+              className="h-10 bg-muted/50"
+              value={technician.name}
+              readOnly
+              disabled
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor={`${idPrefix}-technician-email`}>Technician email</Label>
+            <Input
+              id={`${idPrefix}-technician-email`}
+              className="h-10 bg-muted/50"
+              value={technician.email}
+              readOnly
+              disabled
+            />
+          </div>
+        </div>
+      )}
+
       <div className="space-y-1.5">
         <Label htmlFor={`${idPrefix}-title`}>Service title</Label>
         <Input
@@ -263,25 +290,16 @@ export function ServiceFormFields({
             )}
           </div>
           <div className="min-w-0 flex-1 space-y-2">
-            <div className="relative">
-              <Link2 className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                id={`${idPrefix}-image`}
-                className="h-10 pl-9"
-                placeholder="https://example.com/service-image.jpg"
-                value={values.image}
-                aria-invalid={Boolean(errors.image)}
-                onChange={(event) => set("image", event.target.value)}
-              />
-            </div>
+            <input
+              ref={fileRef}
+              id={`${idPrefix}-image`}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              aria-invalid={Boolean(errors.image)}
+              onChange={handleFile}
+            />
             <div className="flex flex-wrap items-center gap-2">
-              <input
-                ref={fileRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={handleFile}
-              />
               <Button
                 type="button"
                 variant="outline"
@@ -290,7 +308,7 @@ export function ServiceFormFields({
                 onClick={() => fileRef.current?.click()}
               >
                 {uploading ? <Spinner /> : <ImagePlus className="size-4" />}
-                {uploading ? "Uploading…" : "Upload image"}
+                {uploading ? "Uploading…" : values.image ? "Replace image" : "Upload image"}
               </Button>
               <span className="text-xs text-muted-foreground">JPG, PNG or WebP up to 5 MB</span>
             </div>

@@ -17,10 +17,12 @@ import {
   type ServiceFormValues,
 } from "@/components/dashboard/service-form";
 import { api } from "@/lib/api";
+import { useSession } from "@/lib/auth-client";
 import type { Service } from "@/lib/types";
 
 export default function AddServicePage() {
   const router = useRouter();
+  const { data: session } = useSession();
   const [values, setValues] = React.useState<ServiceFormValues>(EMPTY_SERVICE_FORM);
   const [errors, setErrors] = React.useState<ServiceFormErrors>({});
   const [submitting, setSubmitting] = React.useState(false);
@@ -87,6 +89,10 @@ export default function AddServicePage() {
           onChange={handleChange}
           errors={errors}
           idPrefix="add-service"
+          technician={{
+            name: session?.user?.name ?? "",
+            email: session?.user?.email ?? "",
+          }}
         />
 
         <div className="mt-7 flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-end">

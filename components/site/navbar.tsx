@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -102,17 +103,19 @@ export function Navbar() {
                 )}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64 p-2">
-                <DropdownMenuLabel className="px-2 py-1.5">
-                  <span className="block truncate text-sm font-semibold text-foreground">
-                    {user.name}
-                  </span>
-                  <span className="block truncate text-xs font-normal text-muted-foreground">
-                    {user.email}
-                  </span>
-                  <Badge className="mt-1.5" variant="secondary">
-                    {ROLE_LABELS[role]}
-                  </Badge>
-                </DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel className="px-2 py-1.5">
+                    <span className="block truncate text-sm font-semibold text-foreground">
+                      {user.name}
+                    </span>
+                    <span className="block truncate text-xs font-normal text-muted-foreground">
+                      {user.email}
+                    </span>
+                    <Badge className="mt-1.5" variant="secondary">
+                      {ROLE_LABELS[role]}
+                    </Badge>
+                  </DropdownMenuLabel>
+                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   className="cursor-pointer gap-2 px-2 py-2"

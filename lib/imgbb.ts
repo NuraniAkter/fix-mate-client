@@ -21,6 +21,11 @@ export async function uploadImageToImgBB(file: File): Promise<string> {
   const data = await res.json().catch(() => null);
 
   if (!res.ok || !data?.success || !data?.data?.url) {
+    if (data?.error?.code === 103) {
+      throw new Error(
+        "ImgBB rejected the API key. Check NEXT_PUBLIC_IMGBB_API_KEY and restart the client."
+      );
+    }
     throw new Error(data?.error?.message || "Image upload failed. Please try again.");
   }
   return data.data.url as string;

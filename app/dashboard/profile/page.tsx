@@ -94,7 +94,7 @@ export default function ProfilePage() {
 
     if (form.bio.length > 600) next.bio = "Bio must be 600 characters or fewer";
     if (form.image.trim() && !/^https?:\/\/[^\s]+$/i.test(form.image.trim())) {
-      next.image = "Enter a valid http(s) image URL or upload a photo";
+      next.image = "Upload a valid profile photo";
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -319,22 +319,16 @@ export default function ProfilePage() {
               )}
             </div>
             <div className="min-w-0 flex-1 space-y-2">
-              <Input
+              <input
+                ref={fileRef}
                 id="profile-image"
-                className="h-10"
-                placeholder="https://example.com/your-photo.jpg"
-                value={form.image}
+                type="file"
+                accept="image/*"
+                className="hidden"
                 aria-invalid={Boolean(errors.image)}
-                onChange={(event) => setField("image", event.target.value)}
+                onChange={handleUpload}
               />
               <div className="flex flex-wrap items-center gap-2">
-                <input
-                  ref={fileRef}
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={handleUpload}
-                />
                 <Button
                   type="button"
                   variant="outline"
@@ -343,7 +337,7 @@ export default function ProfilePage() {
                   onClick={() => fileRef.current?.click()}
                 >
                   {uploading ? <Spinner /> : <ImagePlus className="size-4" />}
-                  {uploading ? "Uploading…" : "Upload photo"}
+                  {uploading ? "Uploading…" : form.image ? "Replace photo" : "Upload photo"}
                 </Button>
                 {form.image && (
                   <Button

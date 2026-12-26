@@ -7,17 +7,30 @@ const client = new MongoClient(process.env.MONGODB_URI as string);
 const db = client.db(process.env.DB_NAME || "fixmate");
 
 const appUrl = process.env.BETTER_AUTH_URL || "http://localhost:3000";
-const trustedOrigins = Array.from(
-  new Set(
-    [
-      appUrl,
-      "http://localhost:3000",
-      ...(process.env.TRUSTED_ORIGINS ?? "").split(","),
-    ]
-      .map((origin) => origin.trim())
-      .filter(Boolean)
-  )
-);
+const configuredOrigins = [
+  appUrl,
+  "http://localhost:3000",
+  ...(process.env.TRUSTED_ORIGINS ?? "").split(","),
+]
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+// `next dev` picks another port (e.g. 3001) when 3000 is taken, so trust
+// same-origin requests and any localhost port during development.
+function trustedOrigins(request?: Request) {
+  const origins = [...configuredOrigins];
+  const origin = request?.headers.get("origin");
+  const host = request?.headers.get("host");
+  if (!origin) return origins;
+  try {
+    const { hostname } = new URL(origin);
+    const isLocal = process.env.NODE_ENV !== "production" && ["localhost", "127.0.0.1"].includes(hostname);
+    if (isLocal || new URL(origin).host === host) origins.push(origin);
+  } catch {
+    // ignore malformed Origin headers
+  }
+  return origins;
+}
 
 export const auth = betterAuth({
   baseURL: appUrl,

@@ -103,15 +103,15 @@ export default function SignUpForm() {
   }
 
   return (
-    <div className="w-full max-w-lg rounded-3xl border bg-card p-7 shadow-xl shadow-primary/5 sm:p-9">
+    <div className="w-full max-w-md rounded-2xl border bg-card p-5 shadow-xl shadow-primary/5 sm:p-6">
       <div className="text-center">
-        <h1 className="text-2xl font-bold sm:text-3xl">Create your FixMate account</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <h1 className="text-xl font-bold sm:text-2xl">Create your FixMate account</h1>
+        <p className="mt-1.5 text-xs text-muted-foreground sm:text-sm">
           Join as a customer to book repairs, or as a technician to offer your services.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>
+      <form onSubmit={handleSubmit} className="mt-5 space-y-3" noValidate>
         <div className="space-y-1.5">
           <Label htmlFor="signup-name">Full Name</Label>
           <div className="relative">
@@ -120,7 +120,7 @@ export default function SignUpForm() {
               id="signup-name"
               autoComplete="name"
               placeholder="e.g. Nusrat Jahan"
-              className="h-10 pl-9"
+              className="h-9 pl-9"
               value={name}
               aria-invalid={Boolean(errors.name)}
               onChange={(event) => setName(event.target.value)}
@@ -138,7 +138,7 @@ export default function SignUpForm() {
               type="email"
               autoComplete="email"
               placeholder="you@example.com"
-              className="h-10 pl-9"
+              className="h-9 pl-9"
               value={email}
               aria-invalid={Boolean(errors.email)}
               onChange={(event) => setEmail(event.target.value)}
@@ -156,7 +156,7 @@ export default function SignUpForm() {
               type={showPassword ? "text" : "password"}
               autoComplete="new-password"
               placeholder="Create a strong password"
-              className="h-10 pr-10 pl-9"
+              className="h-9 pr-10 pl-9"
               value={password}
               aria-invalid={Boolean(errors.password)}
               onChange={(event) => setPassword(event.target.value)}
@@ -172,7 +172,7 @@ export default function SignUpForm() {
           </div>
           {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
 
-          <ul className="mt-2 grid gap-1 sm:grid-cols-3">
+          <ul className="mt-1.5 grid gap-1 sm:grid-cols-3">
             {PASSWORD_RULES.map((rule) => {
               const passed = rule.test(password);
               return (
@@ -200,7 +200,7 @@ export default function SignUpForm() {
 
         <div className="space-y-1.5">
           <Label>I want to join as</Label>
-          <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Account role">
+          <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Account role">
             {ROLE_OPTIONS.map((option) => {
               const selected = role === option.value;
               return (
@@ -211,7 +211,7 @@ export default function SignUpForm() {
                   aria-checked={selected}
                   onClick={() => setRole(option.value)}
                   className={cn(
-                    "flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all",
+                    "flex items-start gap-2.5 rounded-lg border p-2.5 text-left transition-all",
                     selected
                       ? "border-primary bg-primary/5 ring-2 ring-primary/20"
                       : "hover:border-primary/40 hover:bg-muted/50"
@@ -219,11 +219,11 @@ export default function SignUpForm() {
                 >
                   <span
                     className={cn(
-                      "grid size-9 shrink-0 place-items-center rounded-lg",
+                      "grid size-8 shrink-0 place-items-center rounded-md",
                       selected ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
                     )}
                   >
-                    <option.icon className="size-4.5" />
+                    <option.icon className="size-4" />
                   </span>
                   <span>
                     <span className="block text-sm font-semibold">{option.title}</span>
@@ -235,13 +235,13 @@ export default function SignUpForm() {
           </div>
         </div>
 
-        <Button type="submit" className="h-10 w-full rounded-xl" disabled={loading}>
+        <Button type="submit" className="h-9 w-full rounded-lg" disabled={loading}>
           {loading && <Spinner />}
           Create Account
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-muted-foreground">
+      <p className="mt-4 text-center text-xs text-muted-foreground sm:text-sm">
         Already have an account?{" "}
         <Link href="/sign-in" className="font-semibold text-primary hover:underline">
           Sign in

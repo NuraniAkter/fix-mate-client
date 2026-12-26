@@ -19,6 +19,11 @@ type Errors = { email?: string; password?: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function redirectTarget(nextParam: string | null, role?: string | null) {
+  if (nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")) return nextParam;
+  return dashboardPath(role);
+}
+
 export default function SignInForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -31,13 +36,13 @@ export default function SignInForm() {
   const [errors, setErrors] = React.useState<Errors>({});
   const [loading, setLoading] = React.useState(false);
 
-  // Already signed in? Go straight to the dashboard.
+  // Already signed in? Go straight to the dashboard (or the requested next page).
   React.useEffect(() => {
     if (!isPending && session?.user) {
       const role = (session.user as { role?: Role }).role;
-      router.replace(dashboardPath(role));
+      router.replace(redirectTarget(nextParam, role));
     }
-  }, [isPending, session, router]);
+  }, [isPending, session, router, nextParam]);
 
   function validate() {
     const next: Errors = {};
@@ -62,7 +67,7 @@ export default function SignInForm() {
 
       if (error) {
         const message =
-          error.status === 401 || error.status === 403
+          error.status === 401
             ? "Incorrect email or password"
             : error.message || "Could not sign you in. Please try again.";
         toast.error(message);
@@ -73,11 +78,7 @@ export default function SignInForm() {
       const role = (data?.user as { role?: Role } | undefined)?.role;
       toast.success(`Welcome back, ${data?.user?.name?.split(" ")[0] ?? "there"}!`);
 
-      const target =
-        nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
-          ? nextParam
-          : dashboardPath(role);
-      router.replace(target);
+      router.replace(redirectTarget(nextParam, role));
       router.refresh();
     } catch {
       toast.error("Something went wrong. Please try again.");
@@ -87,15 +88,15 @@ export default function SignInForm() {
   }
 
   return (
-    <div className="w-full max-w-md rounded-3xl border bg-card p-7 shadow-xl shadow-primary/5 sm:p-9">
+    <div className="w-full max-w-md rounded-2xl border bg-card p-5 shadow-xl shadow-primary/5 sm:p-6">
       <div className="text-center">
-        <h1 className="text-2xl font-bold sm:text-3xl">Welcome back</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <h1 className="text-xl font-bold sm:text-2xl">Welcome back</h1>
+        <p className="mt-1.5 text-xs text-muted-foreground sm:text-sm">
           Sign in to manage your repairs, bookings and payments.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>
+      <form onSubmit={handleSubmit} className="mt-5 space-y-3" noValidate>
         <div className="space-y-1.5">
           <Label htmlFor="signin-email">Email</Label>
           <div className="relative">
@@ -105,7 +106,7 @@ export default function SignInForm() {
               type="email"
               autoComplete="email"
               placeholder="you@example.com"
-              className="h-10 pl-9"
+              className="h-9 pl-9"
               value={email}
               aria-invalid={Boolean(errors.email)}
               onChange={(event) => setEmail(event.target.value)}
@@ -123,7 +124,7 @@ export default function SignInForm() {
               type={showPassword ? "text" : "password"}
               autoComplete="current-password"
               placeholder="Your password"
-              className="h-10 pr-10 pl-9"
+              className="h-9 pr-10 pl-9"
               value={password}
               aria-invalid={Boolean(errors.password)}
               onChange={(event) => setPassword(event.target.value)}
@@ -140,15 +141,13 @@ export default function SignInForm() {
           {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
         </div>
 
-        <Button type="submit" className="h-10 w-full rounded-xl" disabled={loading}>
+        <Button type="submit" className="h-9 w-full rounded-lg" disabled={loading}>
           {loading && <Spinner />}
           Sign In
         </Button>
       </form>
 
-      <div className="my-5 border-t" />
-
-      <p className="mt-6 text-center text-sm text-muted-foreground">
+      <p className="mt-4 text-center text-xs text-muted-foreground sm:text-sm">
         New to FixMate?{" "}
         <Link href="/sign-up" className="font-semibold text-primary hover:underline">
           Create an account

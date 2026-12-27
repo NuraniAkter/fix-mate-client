@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Check, Eye, EyeOff, LockKeyhole, Mail, UserRound, Wrench } from "lucide-react";
 import { toast } from "sonner";
 
+import { GoogleAuthButton } from "@/components/site/google-auth-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -240,6 +241,21 @@ export default function SignUpForm() {
           Create Account
         </Button>
       </form>
+
+      <div className="my-4 flex items-center gap-3">
+        <span className="h-px flex-1 bg-border" />
+        <span className="text-[11px] font-medium text-muted-foreground uppercase">or</span>
+        <span className="h-px flex-1 bg-border" />
+      </div>
+
+      <GoogleAuthButton
+        callbackURL="/dashboard"
+        label="Sign up with Google"
+        disabled={loading}
+      />
+      <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
+        Google accounts join as a Customer by default.
+      </p>
 
       <p className="mt-4 text-center text-xs text-muted-foreground sm:text-sm">
         Already have an account?{" "}

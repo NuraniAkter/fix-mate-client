@@ -96,17 +96,21 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="fm-hero-bg border-b">
-        <div className="fm-wrap grid items-center gap-12 py-14 lg:grid-cols-2 lg:gap-16 lg:py-24">
+      <section className="fm-hero-bg relative overflow-hidden border-b">
+        <div className="fm-dot-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
+        <div className="fm-wrap relative grid items-center gap-12 py-14 lg:grid-cols-2 lg:gap-16 lg:py-24">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-background/70 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-sm backdrop-blur">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-background/80 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-sm backdrop-blur">
               <Sparkles className="size-3.5" />
               Verified technicians · Pay after completion
             </span>
 
-            <h1 className="mt-5 text-4xl leading-[1.1] font-bold sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-5 text-4xl leading-[1.08] font-bold sm:text-5xl lg:text-[3.5rem]">
               Broken device? Get it fixed by{" "}
-              <span className="text-primary">verified technicians</span>.
+              <span className="bg-gradient-to-r from-primary via-teal-600 to-emerald-600 bg-clip-text text-transparent dark:from-primary dark:via-teal-300 dark:to-emerald-300">
+                verified technicians
+              </span>
+              .
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -244,15 +248,24 @@ export default function HomePage() {
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step, index) => (
-              <div key={step.title} className="relative rounded-2xl border bg-background p-6 shadow-sm">
-                <span className="absolute top-5 right-5 text-4xl font-bold text-primary/10">
+              <div
+                key={step.title}
+                className="group fm-card-hover relative rounded-2xl border bg-background p-6 shadow-sm"
+              >
+                <span className="absolute top-5 right-5 text-4xl font-bold text-primary/10 transition-colors group-hover:text-primary/20">
                   0{index + 1}
                 </span>
-                <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
+                <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                   <step.icon className="size-6" />
                 </span>
                 <h3 className="mt-5 text-lg font-semibold">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+                {index < STEPS.length - 1 && (
+                  <ArrowRight
+                    className="pointer-events-none absolute top-1/2 -right-4 z-10 hidden size-5 -translate-y-1/2 text-primary/40 lg:block"
+                    aria-hidden="true"
+                  />
+                )}
               </div>
             ))}
           </div>
@@ -372,9 +385,10 @@ export default function HomePage() {
       {/* CTA band */}
       <section className="py-16 lg:py-20">
         <div className="fm-wrap">
-          <div className="relative overflow-hidden rounded-3xl bg-[oklch(0.3_0.06_190)] px-6 py-12 text-center text-white sm:px-12 sm:py-16">
-            <div className="absolute -top-16 -right-10 size-56 rounded-full bg-primary/30 blur-3xl" />
-            <div className="absolute -bottom-20 -left-10 size-56 rounded-full bg-amber-300/20 blur-3xl" />
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[oklch(0.32_0.065_190)] via-[oklch(0.28_0.055_195)] to-[oklch(0.22_0.045_210)] px-6 py-12 text-center text-white shadow-2xl shadow-primary/15 sm:px-12 sm:py-16">
+            <div className="fm-dot-grid pointer-events-none absolute inset-0 opacity-25" />
+            <div className="absolute -top-16 -right-10 size-56 rounded-full bg-primary/35 blur-3xl" />
+            <div className="absolute -bottom-20 -left-10 size-56 rounded-full bg-amber-300/25 blur-3xl" />
             <div className="relative mx-auto max-w-2xl">
               <h2 className="text-3xl font-bold text-white sm:text-4xl">Ready to get it fixed?</h2>
               <p className="mt-3 text-white/80">

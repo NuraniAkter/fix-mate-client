@@ -3,11 +3,12 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react";
+import { ChevronDown, LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Logo } from "@/components/site/logo";
 import { ThemeToggle } from "@/components/site/theme-toggle";
+import { UserAvatar } from "@/components/shared/user-avatar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -87,20 +88,11 @@ export function Navbar() {
           ) : user ? (
             <DropdownMenu>
               <DropdownMenuTrigger
-                className="ml-1 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="ml-1 inline-flex items-center gap-1.5 rounded-full p-0.5 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label="Open profile menu"
               >
-                {user.image ? (
-                  <img
-                    src={user.image}
-                    alt={user.name}
-                    className="size-9 rounded-full border border-border object-cover"
-                  />
-                ) : (
-                  <span className="grid size-9 place-items-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
-                    {user.name?.charAt(0).toUpperCase() || "U"}
-                  </span>
-                )}
+                <UserAvatar name={user.name} image={user.image} />
+                <ChevronDown className="size-4 text-muted-foreground" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64 p-2">
                 <DropdownMenuGroup>

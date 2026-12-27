@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import { toast } from "sonner";
 
+import { GoogleAuthButton } from "@/components/site/google-auth-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -146,6 +147,22 @@ export default function SignInForm() {
           Sign In
         </Button>
       </form>
+
+      <div className="my-4 flex items-center gap-3">
+        <span className="h-px flex-1 bg-border" />
+        <span className="text-[11px] font-medium text-muted-foreground uppercase">or</span>
+        <span className="h-px flex-1 bg-border" />
+      </div>
+
+      <GoogleAuthButton
+        callbackURL={
+          nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
+            ? nextParam
+            : "/dashboard"
+        }
+        label="Sign in with Google"
+        disabled={loading}
+      />
 
       <p className="mt-4 text-center text-xs text-muted-foreground sm:text-sm">
         New to FixMate?{" "}

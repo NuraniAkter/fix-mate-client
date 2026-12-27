@@ -25,43 +25,45 @@ export function ServiceCard({ service }: { service: Service }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="line-clamp-2 min-h-[3rem] text-lg leading-snug font-semibold">
+        <h3 className="line-clamp-2 min-h-[3rem] text-lg leading-snug font-semibold transition-colors group-hover:text-primary">
           {service.title}
         </h3>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1">
-            <Wrench className="size-3.5 text-primary" />
+            <Wrench className="size-3.5 shrink-0 text-primary" />
             {service.serviceMode}
           </span>
-          <span className="inline-flex items-center gap-1">
-            <MapPin className="size-3.5 text-primary" />
-            {service.serviceArea}
+          <span className="inline-flex max-w-full items-center gap-1">
+            <MapPin className="size-3.5 shrink-0 text-primary" />
+            <span className="line-clamp-1">{service.serviceArea}</span>
           </span>
           {service.estimatedDuration && (
             <span className="inline-flex items-center gap-1">
-              <Clock className="size-3.5 text-primary" />
+              <Clock className="size-3.5 shrink-0 text-primary" />
               {service.estimatedDuration}
             </span>
           )}
         </div>
 
-        <div className="mt-4 flex items-end justify-between gap-3 border-t pt-4">
-          <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">Starting from</p>
-            <p className="text-xl font-bold text-primary">{formatUSD(service.basePrice)}</p>
-            <p className="mt-0.5 truncate text-xs text-muted-foreground">
-              by {service.technicianName}
-            </p>
+        <div className="mt-auto pt-4">
+          <div className="flex items-end justify-between gap-3 border-t pt-4">
+            <div className="min-w-0">
+              <p className="text-xs text-muted-foreground">Starting from</p>
+              <p className="text-xl font-bold text-primary">{formatUSD(service.basePrice)}</p>
+              <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                by {service.technicianName}
+              </p>
+            </div>
+            <Button
+              size="sm"
+              className="h-9 shrink-0 rounded-full px-4 shadow-sm"
+              render={<Link href={`/services/${service._id}`} />}
+              nativeButton={false}
+            >
+              View Details <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Button>
           </div>
-          <Button
-            size="sm"
-            className="h-9 shrink-0 rounded-full px-4"
-            render={<Link href={`/services/${service._id}`} />}
-            nativeButton={false}
-          >
-            View Details <ArrowUpRight className="size-4" />
-          </Button>
         </div>
       </div>
     </article>

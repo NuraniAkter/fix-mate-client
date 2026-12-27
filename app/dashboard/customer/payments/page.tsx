@@ -2,13 +2,22 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { CreditCard, ReceiptText } from "lucide-react";
+import { CreditCard, FileText, Printer, ReceiptText } from "lucide-react";
 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/shared/empty-state";
 import { StatsCard } from "@/components/shared/stats-card";
 import { StatusBadge } from "@/components/shared/status-badge";
+import { Logo } from "@/components/site/logo";
 import { api } from "@/lib/api";
 import { formatDateTime, formatUSD } from "@/lib/constants";
 import type { Payment } from "@/lib/types";
@@ -17,6 +26,7 @@ export default function CustomerPaymentsPage() {
   const [payments, setPayments] = React.useState<Payment[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [loadError, setLoadError] = React.useState<string | null>(null);
+  const [selected, setSelected] = React.useState<Payment | null>(null);
 
   const load = React.useCallback(() => {
     setLoading(true);
@@ -39,7 +49,7 @@ export default function CustomerPaymentsPage() {
       <div>
         <h1 className="text-2xl font-bold sm:text-3xl">Payment History</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Every completed repair you have paid for through Stripe, with its transaction reference.
+          Every completed repair you have paid for through Stripe, with a printable invoice.
         </p>
       </div>
 
@@ -107,6 +117,7 @@ export default function CustomerPaymentsPage() {
                     <th className="px-5 py-3 font-medium">Paid on</th>
                     <th className="px-5 py-3 text-right font-medium">Amount</th>
                     <th className="px-5 py-3 text-right font-medium">Status</th>
+                    <th className="px-5 py-3 text-right font-medium">Invoice</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y">
@@ -114,7 +125,7 @@ export default function CustomerPaymentsPage() {
                     <tr key={payment._id} className="hover:bg-muted/30">
                       <td className="px-5 py-3.5 font-medium">{payment.serviceTitle}</td>
                       <td className="px-5 py-3.5 text-muted-foreground">{payment.technicianName}</td>
-                      <td className="px-5 py-3.5 font-mono text-xs text-muted-foreground">
+                      <td className="max-w-40 truncate px-5 py-3.5 font-mono text-xs text-muted-foreground">
                         {payment.transactionId}
                       </td>
                       <td className="px-5 py-3.5 text-muted-foreground">
@@ -125,6 +136,16 @@ export default function CustomerPaymentsPage() {
                       </td>
                       <td className="px-5 py-3.5 text-right">
                         <StatusBadge status={payment.paymentStatus} />
+                      </td>
+                      <td className="px-5 py-3.5 text-right">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="h-8 rounded-full px-3"
+                          onClick={() => setSelected(payment)}
+                        >
+                          <FileText className="size-3.5" /> Invoice
+                        </Button>
                       </td>
                     </tr>
                   ))}
@@ -149,12 +170,102 @@ export default function CustomerPaymentsPage() {
                 <p className="mt-2 truncate font-mono text-xs text-muted-foreground">
                   {payment.transactionId}
                 </p>
-                <p className="mt-2 text-xl font-bold text-primary">{formatUSD(payment.amount)}</p>
+                <div className="mt-3 flex items-center justify-between gap-3">
+                  <p className="text-xl font-bold text-primary">{formatUSD(payment.amount)}</p>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="h-8 rounded-full px-3"
+                    onClick={() => setSelected(payment)}
+                  >
+                    <FileText className="size-3.5" /> Invoice
+                  </Button>
+                </div>
               </div>
             ))}
           </div>
         </>
       )}
+
+      {/* Printable Invoice Dialog */}
+      <Dialog open={Boolean(selected)} onOpenChange={(open) => !open && setSelected(null)}>
+        <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-lg">
+          {selected && (
+            <>
+              <div id="fm-printable-invoice" className="space-y-5">
+                <DialogHeader className="text-left">
+                  <div className="flex items-start justify-between gap-4 border-b pb-4">
+                    <div>
+                      <Logo />
+                      <DialogTitle className="mt-3 text-lg">Payment Invoice</DialogTitle>
+                      <DialogDescription className="text-xs">
+                        Official receipt for your completed FixMate repair.
+                      </DialogDescription>
+                    </div>
+                    <StatusBadge status={selected.paymentStatus} className="mt-1" />
+                  </div>
+                </DialogHeader>
+
+                <div className="grid gap-4 text-sm sm:grid-cols-2">
+                  <div>
+                    <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                      Billed to
+                    </p>
+                    <p className="mt-1 font-semibold">{selected.customerName}</p>
+                    <p className="text-xs text-muted-foreground">{selected.customerEmail}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                      Serviced by
+                    </p>
+                    <p className="mt-1 font-semibold">{selected.technicianName}</p>
+                    <p className="text-xs text-muted-foreground">{selected.technicianEmail}</p>
+                  </div>
+                </div>
+
+                <div className="rounded-xl border bg-muted/30 p-4 text-sm">
+                  <div className="flex items-center justify-between gap-3 border-b pb-3">
+                    <span className="text-muted-foreground">Service</span>
+                    <span className="text-right font-semibold">{selected.serviceTitle}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 border-b py-3">
+                    <span className="text-muted-foreground">Paid on</span>
+                    <span className="text-right font-medium">{formatDateTime(selected.paidAt)}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 border-b py-3">
+                    <span className="text-muted-foreground">Transaction ID</span>
+                    <span className="max-w-[60%] truncate font-mono text-xs">
+                      {selected.transactionId}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 pt-3">
+                    <span className="font-semibold">Total Paid</span>
+                    <span className="text-2xl font-bold text-primary">
+                      {formatUSD(selected.amount)}{" "}
+                      <span className="text-xs font-medium text-muted-foreground uppercase">
+                        {selected.currency || "USD"}
+                      </span>
+                    </span>
+                  </div>
+                </div>
+
+                <p className="text-center text-xs text-muted-foreground">
+                  Thank you for trusting FixMate. For support, email hello@fixmate.com.
+                </p>
+              </div>
+
+              <DialogFooter className="fm-no-print">
+                <Button variant="outline" onClick={() => setSelected(null)}>
+                  Close
+                </Button>
+                <Button onClick={() => window.print()}>
+                  <Printer className="size-4" /> Print / Save PDF
+                </Button>
+              </DialogFooter>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

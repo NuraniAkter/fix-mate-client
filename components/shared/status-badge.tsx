@@ -14,7 +14,7 @@ export function StatusBadge({
     <Badge
       variant="secondary"
       className={cn(
-        "rounded-full px-2.5 py-0.5 text-xs font-semibold",
+        "rounded-full px-2.5 py-0.5  text-xs font-semibold",
         STATUS_STYLES[status] ?? "",
         className
       )}
@@ -23,3 +23,8 @@ export function StatusBadge({
     </Badge>
   );
 }
+
+
+
+
+

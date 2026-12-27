@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  ClipboardList,
   Inbox,
   Plus,
   Wallet,
@@ -99,31 +98,31 @@ export default function TechnicianOverviewPage() {
         ) : (
           <>
             <StatsCard
-              label="New Requests"
+              label="Total Services"
+              value={services.length}
+              icon={Wrench}
+              tone="primary"
+              hint={`${approvedServices} approved · ${pendingServices} pending`}
+            />
+            <StatsCard
+              label="Pending Requests"
               value={newRequests.length}
               icon={Inbox}
               tone="blue"
-              hint="Waiting for your response"
-            />
-            <StatsCard
-              label="Active Jobs"
-              value={activeJobs}
-              icon={ClipboardList}
-              tone="amber"
-              hint="Requested, accepted or in progress"
+              hint={`${activeJobs} active jobs total`}
             />
             <StatsCard
               label="Completed Jobs"
               value={completedJobs}
               icon={CheckCircle2}
               tone="emerald"
-              hint={`${approvedServices} approved · ${pendingServices} pending services`}
+              hint="Finished repair jobs"
             />
             <StatsCard
               label="Earned"
               value={formatUSD(earned)}
               icon={Wallet}
-              tone="primary"
+              tone="amber"
               hint="From paid, completed jobs"
             />
           </>

@@ -140,55 +140,85 @@ export default function AdminTransactionsPage() {
       ) : (
         <>
           {/* Desktop table */}
-          <div className="hidden overflow-hidden rounded-2xl border bg-card shadow-sm md:block">
+          <div className="hidden overflow-hidden rounded-2xl border bg-card shadow-sm xl:block">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b bg-muted/50 text-xs tracking-wide text-muted-foreground uppercase">
+              <table className="w-full table-fixed text-left text-[13px]">
+                <colgroup>
+                  <col className="w-[16%]" />
+                  <col className="w-[23%]" />
+                  <col className="w-[11%]" />
+                  <col className="w-[15%]" />
+                  <col className="w-[19%]" />
+                  <col className="w-[8%]" />
+                  <col className="w-[8%]" />
+                </colgroup>
+                <thead className="border-b bg-muted/50 text-[11px] tracking-wide text-muted-foreground uppercase">
                   <tr>
-                    <th className="px-5 py-3 font-medium">Service</th>
-                    <th className="px-5 py-3 font-medium">Customer</th>
-                    <th className="px-5 py-3 font-medium">Technician</th>
-                    <th className="px-5 py-3 font-medium">Transaction ID</th>
-                    <th className="px-5 py-3 font-medium">Paid on</th>
-                    <th className="px-5 py-3 text-right font-medium">Amount</th>
-                    <th className="px-5 py-3 text-right font-medium">Status</th>
+                    <th className="px-2.5 py-2.5 font-medium">Service</th>
+                    <th className="px-2.5 py-2.5 font-medium">Customer</th>
+                    <th className="px-2.5 py-2.5 font-medium">Technician</th>
+                    <th className="px-2.5 py-2.5 font-medium">Transaction ID</th>
+                    <th className="px-2.5 py-2.5 font-medium">Paid on</th>
+                    <th className="px-2.5 py-2.5 text-right font-medium">Amount</th>
+                    <th className="px-2.5 py-2.5 text-right font-medium">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y">
                   {visible.map((payment) => (
                     <tr key={payment._id} className="hover:bg-muted/30">
-                      <td className="max-w-52 px-5 py-3.5">
-                        <p className="truncate font-medium">{payment.serviceTitle}</p>
+                      <td className="px-2.5 py-2.5">
+                        <p className="truncate font-medium" title={payment.serviceTitle}>
+                          {payment.serviceTitle}
+                        </p>
                       </td>
-                      <td className="px-5 py-3.5">
-                        <p className="font-medium">{payment.customerName}</p>
-                        <p className="text-xs text-muted-foreground">{payment.customerEmail}</p>
+                      <td className="px-2.5 py-2.5">
+                        <p className="truncate font-medium" title={payment.customerName}>
+                          {payment.customerName}
+                        </p>
+                        <p
+                          className="truncate text-[11px] text-muted-foreground"
+                          title={payment.customerEmail}
+                        >
+                          {payment.customerEmail}
+                        </p>
                       </td>
-                      <td className="px-5 py-3.5 text-muted-foreground">{payment.technicianName}</td>
-                      <td className="max-w-44 truncate px-5 py-3.5 font-mono text-xs text-muted-foreground">
-                        {payment.transactionId}
+                      <td className="px-2.5 py-2.5 text-muted-foreground">
+                        <p className="truncate" title={payment.technicianName}>
+                          {payment.technicianName}
+                        </p>
                       </td>
-                      <td className="px-5 py-3.5 text-muted-foreground">
+                      <td className="px-2.5 py-2.5">
+                        <p
+                          className="truncate font-mono text-[11px] text-muted-foreground"
+                          title={payment.transactionId}
+                        >
+                          {payment.transactionId}
+                        </p>
+                      </td>
+                      <td className="px-2.5 py-2.5 text-xs whitespace-nowrap text-muted-foreground">
                         {formatDateTime(payment.paidAt)}
                       </td>
-                      <td className="px-5 py-3.5 text-right font-semibold">
+                      <td className="px-2.5 py-2.5 text-right text-xs font-semibold whitespace-nowrap">
                         {formatUSD(payment.amount)}
                       </td>
-                      <td className="px-5 py-3.5 text-right">
-                        <StatusBadge status={payment.paymentStatus} />
+                      <td className="px-2.5 py-2.5 text-right">
+                        <StatusBadge
+                          status={payment.paymentStatus}
+                          className="px-2 text-[11px]"
+                        />
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <div className="border-t bg-muted/30 px-5 py-3 text-xs text-muted-foreground">
+            <div className="border-t bg-muted/30 px-3.5 py-2.5 text-xs text-muted-foreground">
               Showing {visible.length} of {payments.length} transactions
             </div>
           </div>
 
           {/* Mobile cards */}
-          <div className="space-y-3 md:hidden">
+          <div className="space-y-3 xl:hidden">
             {visible.map((payment) => (
               <div key={payment._id} className="rounded-2xl border bg-card p-4 shadow-sm">
                 <div className="flex items-start justify-between gap-3">

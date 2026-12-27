@@ -4,11 +4,13 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  ChevronDown,
   ClipboardList,
   CreditCard,
   Home,
   Inbox,
   LayoutDashboard,
+  LogOut,
   Menu,
   Plus,
   ReceiptText,
@@ -20,12 +22,25 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { toast } from "sonner";
+
 import { Logo } from "@/components/site/logo";
 import { ThemeToggle } from "@/components/site/theme-toggle";
+import { UserAvatar } from "@/components/shared/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Spinner } from "@/components/ui/spinner";
-import { useSession } from "@/lib/auth-client";
+import { clearTokenCache } from "@/lib/api";
+import { signOut, useSession } from "@/lib/auth-client";
 import { ROLE_LABELS, dashboardPath } from "@/lib/constants";
 import type { Role } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -111,6 +126,14 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     menu.find((item) => (item.exact ? pathname === item.href : pathname.startsWith(item.href))) ??
     menu[0];
 
+  async function handleSignOut() {
+    clearTokenCache();
+    await signOut();
+    toast.success("You have been signed out");
+    router.push("/");
+    router.refresh();
+  }
+
   return (
     <div className="flex min-h-screen bg-muted/30">
       {sidebarOpen && (
@@ -141,17 +164,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="mx-4 mt-4 flex items-center gap-3 rounded-xl bg-muted/70 p-3">
-          {user.image ? (
-            <img
-              src={user.image}
-              alt={user.name}
-              className="size-10 rounded-full border object-cover"
-            />
-          ) : (
-            <span className="grid size-10 place-items-center rounded-full bg-primary/10 font-semibold text-primary">
-              {user.name?.charAt(0).toUpperCase() || "U"}
-            </span>
-          )}
+          <UserAvatar name={user.name} image={user.image} className="size-10" />
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">{user.name}</p>
             <Badge className={cn("mt-0.5 rounded-full text-[11px]", ROLE_BADGE_STYLES[role])}>
@@ -184,13 +197,20 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="border-t p-3">
+        <div className="space-y-1 border-t p-3">
           <Link
             href="/"
             className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <Home className="size-4.5" /> Back to Home
           </Link>
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10"
+          >
+            <LogOut className="size-4.5" /> Sign Out
+          </button>
         </div>
       </aside>
 
@@ -221,25 +241,44 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               <Home className="size-4" /> Home
             </Link>
             <ThemeToggle />
-            <Link
-              href="/dashboard/profile"
-              className="flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 transition-colors hover:bg-muted"
-              title="Update profile"
-            >
-              {user.image ? (
-                <img src={user.image} alt={user.name} className="size-8 rounded-full object-cover" />
-              ) : (
-                <span className="grid size-8 place-items-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
-                  {user.name?.charAt(0).toUpperCase() || "U"}
-                </span>
-              )}
-              <span className="hidden max-w-28 truncate text-sm font-medium sm:inline">
-                {user.name}
-              </span>
-              <Badge className={cn("hidden rounded-full text-[11px] md:inline-flex", ROLE_BADGE_STYLES[role])}>
-                {ROLE_LABELS[role]}
-              </Badge>
-            </Link>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                className="inline-flex items-center gap-1.5 rounded-full p-0.5 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label="Open profile menu"
+              >
+                <UserAvatar name={user.name} image={user.image} />
+                <ChevronDown className="size-4 text-muted-foreground" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-64 p-2">
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel className="px-2 py-1.5">
+                    <span className="block truncate text-sm font-semibold text-foreground">
+                      {user.name}
+                    </span>
+                    <span className="block truncate text-xs font-normal text-muted-foreground">
+                      {user.email}
+                    </span>
+                    <Badge className={cn("mt-1.5 rounded-full text-[11px]", ROLE_BADGE_STYLES[role])}>
+                      {ROLE_LABELS[role]}
+                    </Badge>
+                  </DropdownMenuLabel>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  className="cursor-pointer gap-2 px-2 py-2"
+                  onClick={() => router.push("/dashboard/profile")}
+                >
+                  <UserRound className="size-4" /> Update Profile
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  variant="destructive"
+                  className="cursor-pointer gap-2 px-2 py-2"
+                  onClick={handleSignOut}
+                >
+                  <LogOut className="size-4" /> Sign Out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </header>
 

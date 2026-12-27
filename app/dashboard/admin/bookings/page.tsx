@@ -157,56 +157,88 @@ export default function AdminBookingsPage() {
       ) : (
         <>
           {/* Desktop table */}
-          <div className="hidden overflow-hidden rounded-2xl border bg-card shadow-sm lg:block">
+          <div className="hidden overflow-hidden rounded-2xl border bg-card shadow-sm xl:block">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b bg-muted/50 text-xs tracking-wide text-muted-foreground uppercase">
+              <table className="w-full table-fixed text-left text-[13px]">
+                <colgroup>
+                  <col className="w-[21%]" />
+                  <col className="w-[24%]" />
+                  <col className="w-[11%]" />
+                  <col className="w-[12%]" />
+                  <col className="w-[8%]" />
+                  <col className="w-[13%]" />
+                  <col className="w-[11%]" />
+                </colgroup>
+                <thead className="border-b bg-muted/50 text-[11px] tracking-wide text-muted-foreground uppercase">
                   <tr>
-                    <th className="px-5 py-3 font-medium">Service</th>
-                    <th className="px-5 py-3 font-medium">Customer</th>
-                    <th className="px-5 py-3 font-medium">Technician</th>
-                    <th className="px-5 py-3 font-medium">Preferred date</th>
-                    <th className="px-5 py-3 text-right font-medium">Amount</th>
-                    <th className="px-5 py-3 font-medium">Status</th>
-                    <th className="px-5 py-3 text-right font-medium">Details</th>
+                    <th className="px-2.5 py-2.5 font-medium">Service</th>
+                    <th className="px-2.5 py-2.5 font-medium">Customer</th>
+                    <th className="px-2.5 py-2.5 font-medium">Technician</th>
+                    <th className="px-2.5 py-2.5 leading-tight font-medium">Preferred date</th>
+                    <th className="px-2.5 py-2.5 text-right font-medium">Amount</th>
+                    <th className="px-2.5 py-2.5 font-medium">Status</th>
+                    <th className="px-2.5 py-2.5 text-right font-medium">Details</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y">
                   {visible.map((booking) => (
                     <tr key={booking._id} className="hover:bg-muted/30">
-                      <td className="max-w-56 px-5 py-3.5">
-                        <p className="truncate font-medium">{booking.serviceTitle}</p>
-                        <p className="text-xs text-muted-foreground">{booking.category}</p>
+                      <td className="px-2.5 py-2.5">
+                        <p className="truncate font-medium" title={booking.serviceTitle}>
+                          {booking.serviceTitle}
+                        </p>
+                        <p className="truncate text-[11px] text-muted-foreground">
+                          {booking.category}
+                        </p>
                       </td>
-                      <td className="px-5 py-3.5">
-                        <p className="font-medium">{booking.customerName}</p>
-                        <p className="text-xs text-muted-foreground">{booking.customerEmail}</p>
+                      <td className="px-2.5 py-2.5">
+                        <p className="truncate font-medium" title={booking.customerName}>
+                          {booking.customerName}
+                        </p>
+                        <p
+                          className="truncate text-[11px] text-muted-foreground"
+                          title={booking.customerEmail}
+                        >
+                          {booking.customerEmail}
+                        </p>
                       </td>
-                      <td className="px-5 py-3.5 text-muted-foreground">{booking.technicianName}</td>
-                      <td className="px-5 py-3.5 text-muted-foreground">
+                      <td className="px-2.5 py-2.5 text-muted-foreground">
+                        <p className="truncate" title={booking.technicianName}>
+                          {booking.technicianName}
+                        </p>
+                      </td>
+                      <td className="px-2.5 py-2.5 text-xs whitespace-nowrap text-muted-foreground">
                         {formatDate(booking.preferredDate)}
                       </td>
-                      <td className="px-5 py-3.5 text-right">
-                        <p className="font-semibold">{formatUSD(booking.finalAmount ?? booking.basePrice)}</p>
+                      <td className="px-2.5 py-2.5 text-right">
+                        <p className="text-xs font-semibold whitespace-nowrap">
+                          {formatUSD(booking.finalAmount ?? booking.basePrice)}
+                        </p>
                         {booking.status === "completed" && (
-                          <p className="mt-0.5 text-xs text-muted-foreground capitalize">
+                          <p className="text-[11px] text-muted-foreground capitalize">
                             {booking.paymentStatus}
                           </p>
                         )}
                       </td>
-                      <td className="px-5 py-3.5">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <StatusBadge status={booking.status} />
+                      <td className="px-2.5 py-2.5">
+                        <div className="flex flex-col items-start gap-1">
+                          <StatusBadge
+                            status={booking.status}
+                            className="px-2 text-[11px]"
+                          />
                           {booking.status === "completed" && (
-                            <StatusBadge status={booking.paymentStatus} />
+                            <StatusBadge
+                              status={booking.paymentStatus}
+                              className="px-2 text-[11px]"
+                            />
                           )}
                         </div>
                       </td>
-                      <td className="px-5 py-3.5 text-right">
+                      <td className="px-2.5 py-2.5 text-right">
                         <Button
                           variant="outline"
                           size="sm"
-                          className="h-8 rounded-full px-3"
+                          className="h-7 rounded-full px-2.5 text-xs"
                           onClick={() => setSelected(booking)}
                         >
                           <Eye className="size-3.5" /> View
@@ -220,7 +252,7 @@ export default function AdminBookingsPage() {
           </div>
 
           {/* Mobile cards */}
-          <div className="space-y-3 lg:hidden">
+          <div className="space-y-3 xl:hidden">
             {visible.map((booking) => (
               <button
                 key={booking._id}

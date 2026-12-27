@@ -41,8 +41,10 @@ function LinkedinLogo({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-[oklch(0.21_0.03_215)] text-slate-300">
-      <div className="fm-wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
+    <footer className="relative mt-auto overflow-hidden bg-gradient-to-br from-[oklch(0.27_0.06_188)] via-[oklch(0.2_0.042_207)] to-[oklch(0.16_0.03_232)] text-slate-300">
+      <div className="pointer-events-none absolute -top-24 right-0 size-80 rounded-full bg-teal-400/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 left-0 size-72 rounded-full bg-amber-300/10 blur-3xl" />
+      <div className="fm-wrap relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Logo light />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
@@ -55,7 +57,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="FixMate on X"
-              className="grid size-9 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-primary"
+              className="grid size-9 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/10 transition-colors hover:bg-teal-400 hover:text-slate-950"
             >
               <XLogo className="size-4" />
             </a>
@@ -64,7 +66,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="FixMate on Facebook"
-              className="grid size-9 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-primary"
+              className="grid size-9 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/10 transition-colors hover:bg-teal-400 hover:text-slate-950"
             >
               <FacebookLogo className="size-4.5" />
             </a>
@@ -73,7 +75,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="FixMate on Instagram"
-              className="grid size-9 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-primary"
+              className="grid size-9 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/10 transition-colors hover:bg-teal-400 hover:text-slate-950"
             >
               <InstagramLogo className="size-4.5" />
             </a>
@@ -82,7 +84,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="FixMate on LinkedIn"
-              className="grid size-9 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-primary"
+              className="grid size-9 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/10 transition-colors hover:bg-teal-400 hover:text-slate-950"
             >
               <LinkedinLogo className="size-4" />
             </a>
@@ -92,10 +94,10 @@ export function Footer() {
         <div className="lg:col-span-2">
           <h3 className="text-sm font-semibold tracking-wide text-white uppercase">Quick Links</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link href="/" className="hover:text-white">Home</Link></li>
-            <li><Link href="/services" className="hover:text-white">Services</Link></li>
-            <li><Link href="/about" className="hover:text-white">How It Works</Link></li>
-            <li><Link href="/sign-up" className="hover:text-white">Become a Technician</Link></li>
+            <li><Link href="/" className="transition-colors hover:text-white">Home</Link></li>
+            <li><Link href="/services" className="transition-colors hover:text-white">Services</Link></li>
+            <li><Link href="/about" className="transition-colors hover:text-white">How It Works</Link></li>
+            <li><Link href="/sign-up" className="transition-colors hover:text-white">Become a Technician</Link></li>
           </ul>
         </div>
 
@@ -106,7 +108,7 @@ export function Footer() {
               <li key={category}>
                 <Link
                   href={`/services?category=${encodeURIComponent(category)}`}
-                  className="hover:text-white"
+                  className="text-slate-400 transition-colors hover:text-white"
                 >
                   {category}
                 </Link>
@@ -119,22 +121,22 @@ export function Footer() {
           <h3 className="text-sm font-semibold tracking-wide text-white uppercase">Contact</h3>
           <ul className="mt-4 space-y-3 text-sm">
             <li className="flex items-start gap-2.5">
-              <Mail className="mt-0.5 size-4 shrink-0 text-primary" />
+              <Mail className="mt-0.5 size-4 shrink-0 text-teal-300" />
               <span>hello@fixmate.com</span>
             </li>
             <li className="flex items-start gap-2.5">
-              <Phone className="mt-0.5 size-4 shrink-0 text-primary" />
+              <Phone className="mt-0.5 size-4 shrink-0 text-teal-300" />
               <span>+880 1700-000000</span>
             </li>
             <li className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
+              <MapPin className="mt-0.5 size-4 shrink-0 text-teal-300" />
               <span>House 12, Road 5, Dhanmondi, Dhaka 1205, Bangladesh</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      <div className="relative border-t border-white/10">
         <div className="fm-wrap flex flex-col items-center justify-between gap-2 py-5 text-xs text-slate-400 sm:flex-row">
           <p>© {new Date().getFullYear()} FixMate. All rights reserved.</p>
           <p>Repairs made simple — pay only after completion.</p>
